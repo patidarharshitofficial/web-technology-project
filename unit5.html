@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 | JavaScript</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="header-inner"><span class="badge">UNIT 5</span><h1>JavaScript</h1><p class="header-sub">Add logic and interaction to your web pages.</p></div></header>
+<nav><div class="nav-inner"><a href="index.html">Home</a><a href="unit1.html">Unit 1</a><a href="unit2.html">Unit 2</a><a href="unit3.html">Unit 3</a><a href="unit4.html">Unit 4</a><a href="unit5.html">Unit 5</a></div></nav>
+<main>
+<section class="hero"><h2>What is JavaScript?</h2><p>JavaScript is a programming language widely used in browsers to respond to events, update page content, validate input and build interactive web applications.</p></section>
+<h3>Common Concepts</h3>
+<table><tr><th>Concept</th><th>Description</th></tr><tr><td>Variable</td><td>Stores a value.</td></tr><tr><td>Function</td><td>Reusable block of instructions.</td></tr><tr><td>Event</td><td>An action such as a click, input or page load.</td></tr><tr><td>Array</td><td>Stores multiple values in a single variable.</td></tr><tr><td>Object</td><td>Groups related data and behavior.</td></tr></table>
+<h3>Interactive Demo 1 — Greeting</h3>
+<div class="demo"><p>Enter your name and click the button.</p>
+<input id="nameInput" type="text" placeholder="Your name">
+<button class="button" onclick="greetUser()">Show Greeting</button>
+<div id="greetingResult" class="result"></div></div>
+<h3>Interactive Demo 2 — Quick Calculator</h3>
+<div class="demo"><div class="form-row"><div><label for="numA">First number</label><input id="numA" type="number" value="10"></div><div><label for="numB">Second number</label><input id="numB" type="number" value="5"></div></div>
+<button class="button" onclick="addNumbers()">Add Numbers</button><div id="calcResult" class="result"></div></div>
+<h3>JavaScript Example</h3>
+<pre>function greetUser() {
+  const name = document.getElementById("nameInput").value;
+  alert("Hello " + name);
+}</pre>
+<p><a class="button secondary" href="unit4.html">← Previous</a> <a class="button" href="index.html">Back to Home</a></p>
+</main><footer><div class="footer-inner">Unit 5 • Web Technology Project</div></footer>
+<script>
+function greetUser(){
+  const name = document.getElementById("nameInput").value.trim();
+  const box = document.getElementById("greetingResult");
+  box.style.display = "block";
+  box.textContent = name ? "Hello, " + name + "! Welcome to Web Technology." : "Please enter your name first.";
+}
+function addNumbers(){
+  const a = Number(document.getElementById("numA").value);
+  const b = Number(document.getElementById("numB").value);
+  const box = document.getElementById("calcResult");
+  box.style.display = "block";
+  box.textContent = "Result: " + (a + b);
+}
+</script>
+</body></html>
